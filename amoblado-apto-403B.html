@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amoblado Apto 403B · Blue Aqualina Girardot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#ffffff; --ink:#1f2a37; --muted:#6b7280; --line:#ece5da;
+  --sea:#0e9aa7; --sea-d:#0b6e78; --coral:#ff7a59; --sun:#ffc145; --palm:#3fa66b; --sand:#f3e6d3;
+  --plan:#0e9aa7; --radius:18px; --shadow:0 10px 30px -12px rgba(15,40,60,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 0 120px;
+  background:radial-gradient(1200px 400px at 85% -10%,rgba(255,193,69,.55),transparent 60%),
+             linear-gradient(135deg,#0b6e78 0%,#0e9aa7 45%,#36c2b4 100%)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'><path fill='%23fbf7f1' d='M0 50 C 240 100 480 0 720 40 C 960 80 1200 10 1440 45 L1440 90 L0 90Z'/></svg>") center/100% 100% no-repeat}
+.sun{position:absolute;right:8%;top:30px;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,#ffe08a,#ffc145 60%,transparent 62%);filter:drop-shadow(0 0 40px rgba(255,193,69,.8));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(12px)}}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);
+  padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.3px}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:16px 0 10px;max-width:780px}
+.hero p{max-width:640px;opacity:.92;font-size:17px;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:14px;font-size:13px}
+.fact b{display:block;font-size:18px}
+
+/* PLANS */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-80px;position:relative;z-index:2}
+.plan{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:2px solid transparent;
+  text-align:left;transition:.25s;position:relative}
+.plan:hover{transform:translateY(-4px)}
+.plan.active{border-color:var(--pc)}
+.plan .emoji{font-size:30px}
+.plan h3{font-size:22px;margin:6px 0 2px}
+.plan .sub{color:var(--muted);font-size:13px;min-height:38px}
+.plan .price{font-family:Fraunces,serif;font-size:30px;font-weight:800;color:var(--pc);margin-top:10px}
+.plan .target{font-size:12px;color:var(--muted)}
+.plan .pill{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pc);color:#fff}
+.plan ul{margin:12px 0 0;padding-left:18px;font-size:13px;color:#374151}
+.plan ul li{margin:3px 0}
+
+/* LAYOUT */
+section{margin:46px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-size:30px}
+.sec-h p{margin:4px 0 0;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+
+/* FLOOR PLAN */
+#floor svg{width:100%;height:auto;display:block}
+.room{cursor:pointer;transition:.2s}
+.room rect,.room polygon{fill:#eef8f8;stroke:#0b6e78;stroke-width:3}
+.room:hover rect,.room:hover polygon{fill:#d4f0ee}
+.room.sel rect,.room.sel polygon{fill:#ffe3d8;stroke:var(--coral)}
+.room text{font-family:"Plus Jakarta Sans";pointer-events:none}
+.room .rn{font-size:13px;font-weight:700;fill:#0b3d44}
+.room .rm{font-size:11px;fill:#557}
+.room .rv{font-size:12px;font-weight:700;fill:var(--coral)}
+.balc rect{fill:url(#hatch)!important}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.ac-dot{animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* SUMMARY */
+.donut-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut{width:190px;height:190px;border-radius:50%;position:relative;flex:none;transition:background .4s}
+.donut:after{content:"";position:absolute;inset:26px;border-radius:50%;background:#fff}
+.donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;text-align:center}
+.donut .c b{font-family:Fraunces;font-size:22px}
+.donut .c span{font-size:11px;color:var(--muted)}
+.leg{flex:1;min-width:200px;font-size:13px}
+.leg div{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.leg i{width:12px;height:12px;border-radius:4px;flex:none}
+.leg span{flex:1}
+.bar{height:12px;background:#f1ece3;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.bar>div{height:100%;border-radius:999px;transition:width .5s}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.kpi{background:var(--bg);border-radius:14px;padding:12px}
+.kpi small{color:var(--muted);font-size:11px;display:block}
+.kpi b{font-size:16px}
+
+/* TOOLBAR */
+.toolbar{position:sticky;top:0;z-index:10;background:rgba(251,247,241,.92);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
+.toolbar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;transition:.2s;white-space:nowrap}
+.chip:hover{border-color:var(--sea)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;min-width:190px;background:#fff}
+.mini-total{font-weight:700;background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px}
+.switch{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+.switch input{accent-color:var(--coral);width:16px;height:16px}
+
+/* ITEMS */
+.room-block{margin-bottom:30px}
+.room-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.room-head .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.room-head h3{font-size:22px}
+.room-head small{color:var(--muted);display:block;font-size:12px}
+.room-head .rt{margin-left:auto;font-weight:800;font-family:Fraunces;font-size:20px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:.2s;position:relative}
+.item:hover{box-shadow:var(--shadow)}
+.item.off{opacity:.5;background:#faf8f5}
+.item.bought{border-color:var(--palm);background:linear-gradient(0deg,#f1fbf4,#fff)}
+.item.bought .nm{text-decoration:line-through;text-decoration-color:var(--palm)}
+.item .top{display:flex;gap:10px;align-items:flex-start}
+.item .em{font-size:26px;line-height:1}
+.item .nm{font-weight:700;font-size:14.5px}
+.item .gen{font-size:12px;color:var(--muted)}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+.b{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px}
+.b.irr{background:#e6f6ff;color:#0369a1}
+.b.cli{background:#e0f7f5;color:#0b6e78}
+.b.ess{background:#fff4d6;color:#a16207}
+.b.ext{background:#f3e8ff;color:#7e22ce}
+.b.fre{background:#ffe9e2;color:#c2410c}
+.tip{font-size:12px;color:#4b5563;background:var(--bg);border-radius:10px;padding:7px 9px}
+.price-row{display:flex;align-items:center;gap:8px;margin-top:auto}
+.price-row input{width:110px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;font-weight:700;text-align:right}
+.price-row .q{font-size:12px;color:var(--muted)}
+.price-row .sub{margin-left:auto;font-weight:800}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 9px;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;gap:4px;align-items:center}
+.btn:hover{border-color:var(--sea);color:var(--sea-d)}
+.btn.inc{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.buy.on{background:var(--palm);color:#fff;border-color:var(--palm)}
+.btn.primary{background:var(--coral);color:#fff;border-color:var(--coral);padding:9px 14px;font-size:13px}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink);padding:9px 14px;font-size:13px}
+
+/* TIPS */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tipc{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c)}
+.tipc h4{margin:6px 0;font-size:16px}
+.tipc p{margin:0;font-size:13.5px;color:#4b5563}
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.store{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;font-weight:700;font-size:14px}
+.store small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.store:hover{border-color:var(--sea)}
+footer{padding:30px 0 60px;color:var(--muted);font-size:12.5px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;transition:.3s;z-index:50;font-weight:600}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media (max-width:900px){.chips{flex-wrap:nowrap;overflow-x:auto;flex-basis:100%;scrollbar-width:none}.search{flex:1;min-width:0}
+  .toolbar{padding:8px 0}.plans{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.sun{display:none}}
+@media print{
+  .toolbar,.hero:after,.sun,.acts,.no-print{display:none!important}
+  .hero{padding:20px 0;color:#000;background:none}
+  .plans{margin-top:0}
+  .item{break-inside:avoid}
+  .price-row input{border:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap">
+    <span class="tag">🌴 Proyecto Blue · Aqualina en Girardot · Torre 2 · Apto 403B · Tipo D</span>
+    <h1>Plan para amoblar el apto 403B, de la cocina al balcón</h1>
+    <p>Tres presupuestos completos (9, 12 y 15 millones) pensados para clima caliente: aire acondicionado inverter, telas frescas y menaje en melamina y Tritan, que no se rompe. Puedes ajustar precios, marcar lo que ya compraste y llevar tu propio presupuesto.</p>
+    <div class="facts">
+      <div class="fact"><b>42,80 m²</b>Área construida</div>
+      <div class="fact"><b>9,98 m²</b>Balcón</div>
+      <div class="fact"><b>2 alcobas · 2 baños</b>+ zona de ropas</div>
+      <div class="fact"><b>2,57 m</b>Altura libre</div>
+      <div class="fact"><b>☀️ 28–35 °C</b>Clima Girardot</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="plans" id="plans"></div>
+</div>
+
+<div class="toolbar no-print" id="toolbar">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <input class="search" id="q" placeholder="🔎 Buscar ítem…">
+    <label class="switch"><input type="checkbox" id="onlyIrr"> Solo irrompibles</label>
+    <span class="mini-total" id="miniTotal">$0</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="sec-h">
+      <div><h2>El plano, espacio por espacio</h2><p>Toca un espacio para ver qué lleva. El valor naranja es lo que cuesta ese espacio en el plan que elegiste.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card" id="floor"></div>
+      <div class="card">
+        <h3 style="font-size:20px">Resumen del <span id="sumPlan"></span></h3>
+        <div class="bar" style="margin-top:14px"><div id="budBar"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span id="budTxt"></span><span id="budMeta"></span></div>
+        <div class="donut-wrap" style="margin-top:16px">
+          <div class="donut" id="donut"><div class="c"><b id="donutTotal">$0</b><span>total estimado</span></div></div>
+          <div class="leg" id="legend"></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small>Ítems incluidos</small><b id="kItems">0</b></div>
+          <div class="kpi"><small>Ya comprado</small><b id="kBought">$0</b></div>
+          <div class="kpi"><small>Falta por comprar</small><b id="kLeft">$0</b></div>
+        </div>
+        <div class="bar"><div id="buyBar" style="background:var(--palm)"></div></div>
+        <div style="font-size:12px;color:var(--muted)" id="buyTxt"></div>
+        <div class="acts no-print" style="margin-top:16px">
+          <button class="btn primary" id="btnWa">📲 Compartir por WhatsApp</button>
+          <button class="btn dark" id="btnCsv">⬇️ Descargar Excel (CSV)</button>
+          <button class="btn" id="btnPrint">🖨️ Imprimir / PDF</button>
+          <button class="btn" id="btnReset">↺ Restablecer plan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="list"></section>
+
+  <section>
+    <div class="sec-h"><div><h2>Consejos para tierra caliente</h2><p>Para que el apto aguante el calor, la humedad y los fines de semana con visita.</p></div></div>
+    <div class="tips">
+      <div class="tipc" style="--c:#0e9aa7"><div>❄️</div><h4>Aire inverter y de buen tamaño</h4><p>Calcula unos 600–700 BTU por m² en Girardot. La alcoba principal (≈13,6 m²) pide 12.000 BTU y la alcoba 2 (≈7,2 m²) 9.000 BTU: justo la combinación del multi split 9k+12k. La sala-comedor es abierta a la cocina (≈15 m²); ahí un ventilador de techo basta, y si quieres aire, uno de 12.000 BTU. Un equipo inverter consume hasta 40% menos de energía.</p></div>
+      <div class="tipc" style="--c:#ff7a59"><div>🧱</div><h4>Balcón técnico = condensadoras</h4><p>El plano trae un balcón técnico de 1,34 m², que es justo donde van las unidades externas. Un multi split (2 en 1) enfría las dos alcobas con una sola condensadora y ocupa menos espacio. Antes de comprar, confirma con la constructora que hay puntos eléctricos de 220 V y salida para el desagüe.</p></div>
+      <div class="tipc" style="--c:#3fa66b"><div>🍽️</div><h4>Melamina y Tritan para todo</h4><p>Usa vajilla en melamina y vasos en Tritan (libre de BPA): no se rompen, son livianos y sirven para la piscina y el balcón. La melamina no va al microondas, así que deja un par de recipientes de vidrio para calentar.</p></div>
+      <div class="tipc" style="--c:#ffc145"><div>🛋️</div><h4>Telas antifluidos y frescas</h4><p>Busca sofás en tela antifluidos o lino sintético. Evita el cuero sintético, porque con el calor se pega a la piel y se pela. Para la cama, sábanas de algodón percal y colchón con gel o resortes pocket, que duermen más frescos.</p></div>
+      <div class="tipc" style="--c:#7c3aed"><div>🌀</div><h4>Ventilador de techo + aire</h4><p>Con la altura de 2,57 m, el ventilador de techo debe ser de perfil bajo (tipo hugger). Bajo los descolgados de 2,34 m no instales ventilador de techo. Usar ventilador y aire juntos te deja subir el aire 2 °C sin sentir más calor, y eso se nota en el recibo.</p></div>
+      <div class="tipc" style="--c:#0369a1"><div>🦟</div><h4>Mosquitos y humedad</h4><p>Pon anjeo en las ventanas, un repelente eléctrico y muebles de melamina con canto PVC, que aguanta mejor la humedad que el MDF crudo. En el balcón, ratán sintético o aluminio con protección UV; nada de hierro sin tratar.</p></div>
+      <div class="tipc" style="--c:#e11d48"><div>⚡</div><h4>Protector de voltaje</h4><p>En la zona los picos y cortes de luz son comunes. Un protector para la nevera, los aires y el TV cuesta poco y te ahorra un daño de más de un millón.</p></div>
+      <div class="tipc" style="--c:#0b6e78"><div>🏷️</div><h4>Cuándo comprar</h4><p>Las mejores fechas son Black Friday (noviembre), Hot Sale (mayo), los Días Alkosto/Ktronix y el CyberLunes. Pregunta por combos de nevera + lavadora y de colchón + base cama, que salen entre 10% y 25% más baratos. Pide el flete gratis a Girardot o agrupa los pedidos.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><div><h2>Dónde buscar buenos precios</h2><p>En cada ítem, los botones de tienda abren la búsqueda ya hecha.</p></div></div>
+    <div class="stores">
+      <a class="store" target="_blank" rel="noopener" href="https://www.alkosto.com">Alkosto / Ktronix<small>Electrodomésticos, aires y combos</small></a>
+      <a class="store" target="_blank" rel="noopener" href="https://www.homecenter.com.co">Homecenter<small>Aires, muebles, cocina y baño</small></a>
+      <a class="store" target="_blank" rel="noopener" href="https://www.falabella.com.co">Falabella<small>Colchones, textiles y menaje</small></a>
+      <a class="store" target="_blank" rel="noopener" href="https://www.ikea.com/co/es/">IKEA Colombia<small>Muebles compactos y organización</small></a>
+      <a class="store" target="_blank" rel="noopener" href="https://www.tugo.com.co">Tugó<small>Sofás, comedores y decoración</small></a>
+      <a class="store" target="_blank" rel="noopener" href="https://www.mercadolibre.com.co">Mercado Libre<small>Menaje de melamina, hamacas y luces</small></a>
+      <a class="store" target="_blank" rel="noopener" href="https://www.exito.com">Éxito<small>Vajillas, ollas y textiles</small></a>
+    </div>
+  </section>
+
+  <footer>
+    Los precios son una referencia en pesos colombianos (COP), tomada de tiendas en línea de Colombia en diciembre de 2026, y cambian con las promociones. Verifícalos antes de comprar. Se asume que la constructora entrega el mesón, la estufa, el lavaplatos y los sanitarios, como sugiere el plano; si alguno no viene, súmalo. Tus cambios se guardan en este navegador.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PLANS=[
+  {id:0,name:"Plan Esencial",emoji:"🌱",target:9000000,color:"#3fa66b",pill:"Ahorro",
+   sub:"Lo necesario para estrenar cómodo y fresco: aire en la alcoba principal y ventiladores de techo en la alcoba 2 y la sala.",
+   hl:["1 aire inverter (alcoba principal) + 2 ventiladores de techo","Nevera y lavadora Kalley/Challenger, TV de 40\"","Cama sencilla en la alcoba 2 y vajilla en melamina"]},
+  {id:1,name:"Plan Confort",emoji:"🌴",target:12000000,color:"#0e9aa7",pill:"Recomendado",
+   sub:"Las dos alcobas con aire para dormir fresco, sala con ventilador de techo y balcón en ratán.",
+   hl:["2 aires inverter: 12.000 BTU (alcoba 1) + 9.000 BTU (alcoba 2)","Cama semidoble en la alcoba 2, sofá antifluidos y TV de 43\"","Vajilla para 6 y vasos Tritan"]},
+  {id:2,name:"Plan Premium",emoji:"🌅",target:15000000,color:"#ff7a59",pill:"Full",
+   sub:"Multi split para las dos alcobas con una sola condensadora, cama nido para visitas y balcón para descansar.",
+   hl:["Multi split inverter 9.000 + 12.000 BTU (ambas alcobas)","Cama nido (duermen 2) en la alcoba 2, TV de 50\" 4K","Colchón pillow top, ventilador silencioso y ratán con cojines"]}
+];
+
+const ROOMS={
+  alcoba:{n:"Alcoba principal",ico:"🛏️",bg:"#e9f5ff",m:"2,96 × 4,61 m · ≈13,6 m²",c:"#3b82f6"},
+  alcoba2:{n:"Alcoba 2",ico:"🛌",bg:"#f3edff",m:"2,96 × 2,44 m · ≈7,2 m²",c:"#8b5cf6"},
+  sala:{n:"Sala-comedor",ico:"🛋️",bg:"#fff1e6",m:"≈3,0 × 2,8 m · abierta a la cocina",c:"#ff7a59"},
+  cocina:{n:"Cocina",ico:"🍳",bg:"#fff8e1",m:"3,88 × 2,06 m",c:"#f59e0b"},
+  ropas:{n:"Zona de ropas",ico:"🧺",bg:"#eef2ff",m:"≈0,78 m de fondo",c:"#6366f1"},
+  banos:{n:"Baños (2)",ico:"🛁",bg:"#e0f7f5",m:"Principal 2,06 × 1,37 · Social 2,20 × 1,39",c:"#14b8a6"},
+  balcon:{n:"Balcón",ico:"🌺",bg:"#ecfdf3",m:"9,98 m² · ≈6,0 × 1,6 m",c:"#22c55e"},
+  tecnico:{n:"Balcón técnico y clima",ico:"❄️",bg:"#e0f2fe",m:"1,34 m² · condensadoras",c:"#0ea5e9"},
+  general:{n:"Todo el apto",ico:"🧰",bg:"#f5f0e8",m:"Iluminación, seguridad y logística",c:"#a16207"}
+};
+
+/* p:[Esencial,Confort,Premium] unit price COP; 0 = not in that plan. x = price when added as an optional extra.
+   q: quantity (number or per-plan array). t: tags (irr=irrompible, cli=clima, ess=esencial, fre=fresco) */
+const ITEMS=[
+ // ALCOBA
+ {r:"alcoba",e:"❄️",n:["Aire inverter 9.000–12.000 BTU (Kalley/Challenger)","Aire inverter 12.000 BTU (Mabe/Whirlpool/Kalley)","(Incluido en el multi split del balcón técnico)"],q:1,p:[1099900,1149900,0],x:1199900,t:["cli","ess"],k:"aire acondicionado inverter 12000 btu",tip:"La alcoba mide ≈13,6 m². En clima caliente, 12.000 BTU enfría rápido y el inverter ahorra energía. Hay modelos inverter desde ≈$1.199.900."},
+ {r:"alcoba",e:"🛏️",n:["Combo base cama + colchón 140×190", "Combo base cama + colchón ortopédico 140×190 + 2 almohadas", "Combo base cama + colchón pillow top 140×190 (con protector y almohadas)"],q:1,p:[699900,899900,1499900],t:["ess","fre"],k:"combo base cama colchon 140x190",tip:"Los combos salen más baratos que comprar todo por separado. Busca tela antifluidos y colchón con respiraderos."},
+ {r:"alcoba",e:"🛡️",n:["Protector de colchón impermeable","Protector de colchón impermeable","(Incluido en el combo de cama)"],q:1,p:[45000,50000,0],x:50000,t:["ess"],k:"protector colchon impermeable"},
+ {r:"alcoba",e:"🛌",n:["Juego de sábanas microfibra fresca","Juego de sábanas algodón 144 hilos","Juego de sábanas algodón percal 180 hilos"],q:2,p:[40000,45000,65000],t:["fre","ess"],k:"juego sabanas algodon 140x190",tip:"Dos juegos para ir rotando. El algodón es más fresco que la microfibra."},
+ {r:"alcoba",e:"🧵",n:"Cubrelecho liviano / colcha de verano",q:1,p:[0,0,0],x:55000,t:["fre"],k:"cubrelecho liviano"},
+ {r:"alcoba",e:"🗄️",n:"Mesa de noche en melamina con cajón",q:[1,2,2],p:[70000,70000,70000],t:[],k:"mesa de noche melamina"},
+ {r:"alcoba",e:"🚪",n:["Ropero de tela + organizador (portátil)","Armario en melamina, 2 puertas","Armario en melamina, 2 puertas"],q:1,p:[149900,229900,229900],t:["ess"],k:"armario melamina 2 puertas",tip:"El plano no muestra clóset. Ponlo en la pared de 4,61 m y deja 60 cm libres para circular."},
+ {r:"alcoba",e:"🌙",n:"Cortina blackout térmica",q:1,p:[69900,89900,99900],t:["cli","ess"],k:"cortina blackout termica",tip:"El blackout térmico baja varios grados la temperatura de la alcoba en la tarde."},
+ {r:"alcoba",e:"💡",n:"Lámparas de mesa LED cálidas",q:2,p:[0,0,0],x:45000,t:[],k:"lampara de mesa"},
+ {r:"alcoba",e:"🪞",n:"Espejo de cuerpo entero",q:1,p:[0,0,0],x:89900,t:[],k:"espejo cuerpo entero"},
+ {r:"alcoba",e:"📺",n:"Smart TV 32\" para la alcoba",q:1,p:[0,0,0],x:649900,t:[],k:"smart tv 32"},
+ // ALCOBA 2
+ {r:"alcoba2",e:"❄️",n:["Aire inverter 9.000 BTU (fase 2)","Aire inverter 9.000 BTU (Kalley/Challenger/Mabe)","(Incluido en el multi split del balcón técnico)"],q:1,p:[0,999900,0],x:999900,t:["cli"],k:"aire acondicionado inverter 9000 btu",tip:"Para ≈7,2 m², 9.000 BTU es suficiente y consume menos que uno de 12.000."},
+ {r:"alcoba2",e:"🌀",n:"Ventilador de techo con luz (perfil bajo)",q:1,p:[189900,0,0],x:189900,t:["cli","ess"],k:"ventilador de techo con luz",tip:"De perfil bajo por la altura de 2,57 m. Si después pones aire, lo puedes dejar como apoyo."},
+ {r:"alcoba2",e:"🛏️",n:["Combo base cama + colchón sencillo 100×190","Combo base cama + colchón semidoble 120×190","Cama nido 100×190 con 2 colchones (duermen 2)"],q:1,p:[449900,599900,799900],t:["ess"],k:"combo base cama colchon 120x190",tip:"La alcoba mide 2,96 × 2,44 m. Pon la cama a lo largo del muro de 2,96 m: quedan ≈1 m libre para pasar y el armario. La cama nido es ideal para visitas."},
+ {r:"alcoba2",e:"🛡️",n:"Protector de colchón impermeable",q:[1,1,2],p:[35000,40000,35000],t:["ess"],k:"protector colchon impermeable"},
+ {r:"alcoba2",e:"🛌",n:["Juego de sábanas microfibra (sencillo)","Juego de sábanas algodón (semidoble)","Juego de sábanas algodón (sencillo)"],q:2,p:[30000,40000,40000],t:["fre","ess"],k:"juego sabanas algodon"},
+ {r:"alcoba2",e:"🗄️",n:"Mesa de noche en melamina",q:1,p:[0,0,60000],x:60000,t:[],k:"mesa de noche melamina"},
+ {r:"alcoba2",e:"🚪",n:["Ropero de tela + organizador","Armario en melamina, 2 puertas compacto","Armario en melamina, 2 puertas compacto"],q:1,p:[149900,219900,219900],t:["ess"],k:"armario melamina 2 puertas",tip:"Busca uno de máximo 80 cm de ancho y 45 cm de fondo para que no robe espacio."},
+ {r:"alcoba2",e:"🌙",n:"Cortina blackout térmica",q:1,p:[69900,79900,79900],t:["cli","ess"],k:"cortina blackout termica"},
+
+ // SALA-COMEDOR
+ {r:"sala",e:"❄️",n:"Aire inverter 12.000 BTU para la sala-comedor",q:1,p:[0,0,0],x:1199900,t:["cli"],k:"aire acondicionado inverter 12000 btu",tip:"Opcional: la sala es abierta a la cocina (≈15 m²). Con 12.000 BTU basta si cierras la puerta del balcón."},
+ {r:"sala",e:"🛋️",n:["Sofá 2 puestos en tela antifluidos","Sofá 3 puestos compacto en tela antifluidos","Sofá 3 puestos en tela antifluidos con brazos delgados"],q:1,p:[449900,499900,599900],t:["ess","fre"],k:"sofa antifluidos",tip:"La sala mide ≈3,0 m de ancho: busca un sofá de máximo 1,90 m. Evita el cuero sintético: con el calor se pega y se pela."},
+ {r:"sala",e:"☕",n:"Mesa de centro pequeña / auxiliar",q:1,p:[0,0,89900],x:69900,t:[],k:"mesa auxiliar"},
+ {r:"sala",e:"📺",n:["Smart TV 40\" Full HD (Kalley/Challenger)","Smart TV 43\" 4K (Kalley/TCL)","Smart TV 50\" 4K (TCL/Hisense)"],q:1,p:[749900,849900,999900],t:["ess"],k:"smart tv",tip:"Fíjalo a la pared con un soporte para ganar espacio; en una sala de 3 m, 43–50\" es el tamaño ideal."},
+ {r:"sala",e:"🗃️",n:["Mueble de TV en melamina","Mueble de TV flotante en melamina","Mueble de TV flotante en melamina"],q:1,p:[120000,149900,149900],t:[],k:"mueble tv melamina"},
+ {r:"sala",e:"🍽️",n:["Comedor redondo 80 cm + 4 sillas (metal/resina)", "Comedor redondo 80–90 cm, 4 puestos, melamina y metal", "Comedor redondo 90 cm, 4 puestos, melamina y metal"],q:1,p:[299900,319900,349900],t:["ess"],k:"comedor redondo 4 puestos",tip:"Ubícalo junto a la cocina. Una mesa redonda de 80–90 cm circula mejor que una rectangular en este espacio."},
+ {r:"sala",e:"🌀",n:["Ventilador de techo con luz LED (perfil bajo)", "Ventilador de techo con luz y control (perfil bajo)", "Ventilador de techo silencioso con luz y control"],q:1,p:[199900,249900,299900],t:["cli","ess"],k:"ventilador de techo con luz",tip:"De perfil bajo, porque la altura es de 2,57 m. Si agregas aire, te deja subir la temperatura 2 °C y ahorrar."},
+ {r:"sala",e:"🪟",n:["Cortinas en voile para la puerta del balcón","Cortinas en lino para la puerta del balcón","Cortinas en lino para la puerta del balcón"],q:1,p:[90000,99900,99900],t:["cli"],k:"cortina lino"},
+ {r:"sala",e:"🧶",n:"Tapete lavable de fibra sintética",q:1,p:[0,0,0],x:150000,t:[],k:"tapete lavable"},
+ {r:"sala",e:"🖼️",n:["Cojines decorativos","Cojines + 1 cuadro","Cojines + 1 cuadro"],q:1,p:[29000,40000,40000],t:[],k:"cojines decorativos"},
+ {r:"sala",e:"🏮",n:"Lámpara de pie",q:1,p:[0,0,0],x:199900,t:[],k:"lampara de pie"},
+
+ // COCINA
+ {r:"cocina",e:"🧊",n:["Nevera Frost 200–250 L (Kalley/Challenger)", "Nevera No Frost 249 L Challenger", "Nevera No Frost 300 L (Challenger/Haceb/Whirlpool)"],q:1,p:[949900,1199900,1399900],t:["ess"],k:"nevera no frost",tip:"El combo Challenger de nevera No Frost 249 L + lavadora 11 kg cuesta ≈$2.459.900. Vale la pena cotizarlo."},
+ {r:"cocina",e:"♨️",n:"Microondas 20 L",q:1,p:[0,0,0],x:299900,t:[],k:"microondas"},
+ {r:"cocina",e:"🍟",n:["Freidora de aire 4 L","Freidora de aire 4,5 L digital","Freidora de aire 4,5 L digital"],q:1,p:[149900,169900,179900],t:["ess"],k:"freidora de aire",tip:"Cocinas sin calentar el apto. Es lo más útil en clima caliente."},
+ {r:"cocina",e:"🥤",n:"Licuadora",q:1,p:[89900,89900,99900],t:["ess"],k:"licuadora"},
+ {r:"cocina",e:"🍚",n:"Olla arrocera 1,8 L",q:1,p:[69900,79900,79900],t:["ess"],k:"olla arrocera"},
+ {r:"cocina",e:"☕",n:"Cafetera de goteo",q:1,p:[0,0,0],x:69900,t:[],k:"cafetera"},
+ {r:"cocina",e:"🫖",n:"Hervidor eléctrico",q:1,p:[0,0,0],x:79900,t:[],k:"hervidor electrico"},
+ {r:"cocina",e:"🍳",n:["Batería antiadherente 7 piezas","Batería antiadherente 9 piezas","Batería antiadherente 9 piezas"],q:1,p:[119900,149900,169900],t:["ess"],k:"bateria de ollas antiadherente",tip:"Revisa si la estufa es de inducción. Si lo es, compra una batería compatible."},
+ {r:"cocina",e:"🍽️",n:["Vajilla melamina 16 piezas (4 puestos)","Vajilla melamina 24 piezas (6 puestos)","Vajilla melamina 24 piezas (6 puestos)"],q:1,p:[79900,119900,119900],t:["irr","ess"],k:"vajilla melamina",tip:"No se rompe y es ideal para la piscina y el balcón. No la metas al microondas."},
+ {r:"cocina",e:"🥂",n:["Vasos acrílicos × 8","Vasos y copas en Tritan × 12","Vasos y copas en Tritan × 12"],q:1,p:[39900,59900,59900],t:["irr","ess"],k:"vasos tritan irrompibles"},
+ {r:"cocina",e:"🍴",n:"Cubiertos acero inoxidable, 24 piezas",q:1,p:[34900,49900,49900],t:["irr","ess"],k:"juego de cubiertos acero inoxidable"},
+ {r:"cocina",e:"🥄",n:"Utensilios de silicona y bambú (cucharón, espátula, pinzas…)",q:1,p:[35000,39900,45000],t:["irr","ess"],k:"set utensilios cocina silicona"},
+ {r:"cocina",e:"🔪",n:["Set de cuchillos + tabla de picar","Set de cuchillos con bloque + 2 tablas","Set de cuchillos con bloque + 2 tablas"],q:1,p:[45000,59900,59900],t:["ess"],k:"set cuchillos tabla picar"},
+ {r:"cocina",e:"🥡",n:["Recipientes herméticos × 6","Recipientes herméticos × 10","Recipientes herméticos × 10"],q:1,p:[35000,39900,45000],t:["irr"],k:"recipientes hermeticos"},
+ {r:"cocina",e:"🥗",n:"Bowls y bandeja de servir en melamina",q:1,p:[0,0,0],x:35000,t:["irr"],k:"bandeja bowl melamina"},
+ {r:"cocina",e:"🫗",n:"Jarra plástica + termo de agua fría",q:1,p:[25000,35000,35000],t:["irr","fre"],k:"jarra termo agua"},
+ {r:"cocina",e:"🧽",n:"Escurridor de platos, caneca y organizador",q:1,p:[55000,69900,69900],t:["ess"],k:"escurridor de platos"},
+ {r:"cocina",e:"💧",n:"Filtro de agua para grifo / mesón",q:1,p:[0,0,0],x:99900,t:[],k:"filtro de agua"},
+ {r:"cocina",e:"🧤",n:"Limpiones, individuales lavables y guantes",q:1,p:[25000,35000,35000],t:["ess"],k:"individuales lavables"},
+
+ // ZONA ROPAS
+ {r:"ropas",e:"🫧",n:["Lavadora 10–12 kg carga superior (Kalley)", "Lavadora 12–13 kg carga superior (Challenger/Haceb)", "Lavadora 13–15 kg carga superior inverter"],q:1,p:[899900,1059900,1159900],t:["ess"],k:"lavadora carga superior",tip:"Mide antes de comprar: la zona de ropas tiene ≈78 cm de fondo. Las de carga superior caben mejor."},
+ {r:"ropas",e:"👕",n:"Tendedero plegable",q:1,p:[49900,59900,59900],t:["ess"],k:"tendedero plegable"},
+ {r:"ropas",e:"🧺",n:"Plancha + mesa de planchar",q:1,p:[69900,79900,79900],t:[],k:"plancha mesa de planchar"},
+ {r:"ropas",e:"🧹",n:"Kit de aseo: escoba, trapero, recogedor, balde y cepillos",q:1,p:[69900,79900,79900],t:["ess","irr"],k:"kit aseo escoba trapero"},
+ {r:"ropas",e:"🪝",n:"Canasta de ropa + ganchos × 30",q:1,p:[39900,45000,45000],t:["irr"],k:"canasta de ropa"},
+ {r:"ropas",e:"🤖",n:"Robot aspiradora",q:1,p:[0,0,0],x:699900,t:[],k:"robot aspiradora"},
+ {r:"ropas",e:"🗄️",n:"Estantería metálica para productos de aseo",q:1,p:[0,0,0],x:79900,t:["irr"],k:"estanteria metalica"},
+
+ // BAÑOS
+ {r:"banos",e:"🧴",n:"Kit de accesorios de baño (dispensador, cepillero, caneca)",q:2,p:[35000,45000,45000],t:["ess"],k:"set accesorios baño"},
+ {r:"banos",e:"🚿",n:"Cortina de baño antihongos + ganchos",q:2,p:[25000,35000,35000],t:["ess"],k:"cortina de baño antihongos",tip:"Si quieres división en vidrio templado, súmala aparte (≈$600–900 mil por baño)."},
+ {r:"banos",e:"🧼",n:"Tapete de baño antideslizante",q:2,p:[15000,20000,20000],t:["ess"],k:"tapete baño antideslizante"},
+ {r:"banos",e:"🛁",n:"Toalla de cuerpo en algodón",q:[4,6,6],p:[16000,20000,20000],t:["ess"],k:"toalla de cuerpo",tip:"Lleva aparte toallas de piscina de microfibra, que secan rápido."},
+ {r:"banos",e:"🗂️",n:"Organizador sobre el sanitario",q:2,p:[0,0,0],x:69900,t:[],k:"organizador sobre sanitario"},
+
+ // BALCÓN
+ {r:"balcon",e:"🪑",n:["2 sillas + mesa auxiliar en resina (tipo Rimax)", "Juego de balcón en ratán sintético: 2 sillas + mesa", "Juego de balcón en ratán sintético con cojines, 4 piezas"],q:1,p:[179900,349900,549900],t:["irr","fre"],k:"juego terraza rattan sintetico",tip:"Ratán sintético o resina: aguanta el sol y la lluvia y no se oxida."},
+ {r:"balcon",e:"🏝️",n:"Hamaca + kit de anclaje",q:1,p:[0,0,119900],x:119900,t:["fre"],k:"hamaca",tip:"Antes de anclar, pregunta a la administración qué se permite en la fachada."},
+ {r:"balcon",e:"🪴",n:"2 plantas resistentes al sol + materas",q:1,p:[35000,40000,40000],t:[],k:"matera"},
+ {r:"balcon",e:"✨",n:"Guirnalda LED solar",q:1,p:[30000,40000,40000],t:[],k:"guirnalda led solar"},
+ {r:"balcon",e:"🟫",n:"Tapete exterior de polipropileno",q:1,p:[0,0,0],x:119900,t:["irr"],k:"tapete exterior"},
+ {r:"balcon",e:"⛱️",n:"Persiana o toldo de bambú para el sol de la tarde",q:1,p:[0,0,0],x:249900,t:["cli"],k:"persiana bambu exterior"},
+
+ // TÉCNICO / CLIMA
+ {r:"tecnico",e:"❄️",n:"Multi split 2 en 1 inverter 9.000 + 12.000 BTU (alcoba 2 + alcoba principal)",q:1,p:[0,0,3209900],t:["cli","ess"],k:"aire acondicionado multi split 9000 12000",tip:"12.000 BTU para la alcoba principal y 9.000 para la alcoba 2, con una sola unidad externa, ideal para el balcón técnico de 1,34 m². Referencia en Homecenter: ≈$3.209.900."},
+ {r:"tecnico",e:"🔧",n:["Instalación de 1 aire (tubería de cobre, soporte y mano de obra)", "Instalación de 2 aires (alcoba 1 + alcoba 2)", "Instalación del multi split (2 evaporadoras, una por alcoba)"],q:1,p:[299900,499900,499900],t:["cli","ess"],k:"instalacion aire acondicionado",tip:"Pide que incluya el kit de 3 m de tubería, el desagüe y el vacío. Al comprar en tienda, pregunta si la instalación va incluida."},
+ {r:"tecnico",e:"⚡",n:"Protector de voltaje para aires, nevera y TV",q:1,p:[49900,49900,49900],t:["ess"],k:"protector de voltaje"},
+
+ // GENERAL
+ {r:"general",e:"💡",n:"Bombillos LED de luz cálida",q:1,p:[39900,49900,49900],t:[],k:"bombillo led"},
+ {r:"general",e:"🦟",n:["Repelente eléctrico + toldillo","Repelente eléctrico + anjeo en la ventana de la alcoba","Repelente eléctrico + anjeo en la ventana de la alcoba"],q:1,p:[39900,49900,49900],t:["cli"],k:"anjeo mosquitero ventana"},
+ {r:"general",e:"🧰",n:"Kit de herramientas, taladro y chazos",q:1,p:[0,0,0],x:79900,t:[],k:"taladro kit herramientas"},
+ {r:"general",e:"🩹",n:"Extintor + botiquín",q:1,p:[59900,59900,59900],t:["ess"],k:"extintor"},
+ {r:"general",e:"🔐",n:"Cerradura digital con clave (ideal si lo arriendas por días)",q:1,p:[0,0,0],x:399900,t:[],k:"cerradura digital"},
+ {r:"general",e:"🚚",n:"Fletes y transporte a Girardot",q:1,p:[60000,90000,90000],t:["ess"],k:"",tip:"Agrupa las compras para pagar menos envíos."}
+];
+
+const STORES={
+  alk:{n:"Alkosto",u:q=>"https://www.alkosto.com/search?text="+encodeURIComponent(q)},
+  hc:{n:"Homecenter",u:q=>"https://www.homecenter.com.co/homecenter-co/search?Ntt="+encodeURIComponent(q)},
+  fal:{n:"Falabella",u:q=>"https://www.falabella.com.co/falabella-co/search?Ntt="+encodeURIComponent(q)},
+  ml:{n:"M. Libre",u:q=>"https://listado.mercadolibre.com.co/"+encodeURIComponent(q.replace(/\s+/g,"-"))},
+  ikea:{n:"IKEA",u:q=>"https://www.ikea.com/co/es/search/?q="+encodeURIComponent(q)}
+};
+const storeFor={alcoba:["hc","fal","ikea"],alcoba2:["hc","fal","ikea"],sala:["hc","alk","ikea"],cocina:["alk","fal","ml"],ropas:["alk","hc","ml"],banos:["hc","fal","ml"],balcon:["hc","ml","ikea"],tecnico:["alk","hc","ml"],general:["hc","ml","alk"]};
+
+const LS="apto403b_v2";
+let S=JSON.parse(localStorage.getItem(LS)||"null")||{plan:1,room:"all",ov:[{},{},{}],bought:{},q:"",irr:false};
+const save=()=>localStorage.setItem(LS,JSON.stringify(S));
+const fmt=n=>"$"+Math.round(n).toLocaleString("es-CO");
+const fmtM=n=>"$"+(n/1e6).toLocaleString("es-CO",{maximumFractionDigits:1})+" M";
+const nameOf=(it,p)=>Array.isArray(it.n)?(it.n[p]!=="—"?it.n[p]:it.n.find(x=>x!=="—")):it.n;
+const basePrice=(it,p)=>it.p[p]||it.x||it.p.find(Boolean)||0;
+const qOf=(it,p)=>Array.isArray(it.q)?it.q[p]:it.q;
+function state(i,p){
+  const o=S.ov[p][i]||{};
+  const inc=o.inc!==undefined?o.inc:it(i).p[p]>0;
+  const price=o.price!==undefined?o.price:basePrice(it(i),p);
+  return {inc,price,sub:inc?price*qOf(it(i),p):0};
+}
+const it=i=>ITEMS[i];
+function totals(p){
+  const byRoom={};let tot=0,bought=0,count=0;
+  ITEMS.forEach((x,i)=>{const s=state(i,p);if(!s.inc)return;
+    byRoom[x.r]=(byRoom[x.r]||0)+s.sub;tot+=s.sub;count++;
+    if(S.bought[p+"_"+i])bought+=s.sub;});
+  return {byRoom,tot,bought,count};
+}
+
+function renderPlans(){
+  document.getElementById("plans").innerHTML=PLANS.map(pl=>{
+    const t=totals(pl.id).tot;
+    return `<button class="plan ${S.plan===pl.id?"active":""}" style="--pc:${pl.color}" data-p="${pl.id}">
+      <span class="pill">${pl.pill}</span><div class="emoji">${pl.emoji}</div>
+      <h3>${pl.name}</h3><div class="sub">${pl.sub}</div>
+      <div class="price">${fmt(t)}</div><div class="target">Meta: ${fmtM(pl.target)} · ${t<=pl.target?"✅ dentro del presupuesto":"⚠️ "+fmt(t-pl.target)+" por encima"}</div>
+      <ul>${pl.hl.map(h=>`<li>${h}</li>`).join("")}</ul></button>`}).join("");
+  document.querySelectorAll(".plan").forEach(b=>b.onclick=()=>{S.plan=+b.dataset.p;save();renderAll();toast(PLANS[S.plan].emoji+" "+PLANS[S.plan].name)});
+}
+
+function renderChips(){
+  const opts=[["all","✨ Todo"],...Object.entries(ROOMS).map(([k,v])=>[k,v.ico+" "+v.n])];
+  document.getElementById("chips").innerHTML=opts.map(([k,l])=>`<button class="chip ${S.room===k?"on":""}" data-r="${k}">${l}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{S.room=c.dataset.r;save();renderChips();renderFloor();renderList()});
+}
+
+const SHORT={ropas:"Ropas",tecnico:"Técnico",alcoba:"Alcoba 1",alcoba2:"Alcoba 2",banos:"Baños (2)",general:"Todo el apto"};
+function renderFloor(){
+  const br=totals(S.plan).byRoom;
+  const R=(key,shape,lx,ly,extra="")=>`<g class="room ${S.room===key?"sel":""} ${extra}" data-r="${key}">${shape}
+    <text class="rn" x="${lx}" y="${ly}" text-anchor="middle">${ROOMS[key].ico} ${SHORT[key]||ROOMS[key].n}</text>
+    <text class="rv" x="${lx}" y="${ly+17}" text-anchor="middle">${fmtM(br[key]||0)}</text></g>`;
+  const p=S.plan, acA=state(0,p).inc, acS=state(ITEMS.findIndex(x=>x.r==="sala"&&x.e==="❄️"),p).inc, acB=state(ITEMS.findIndex(x=>x.r==="alcoba2"&&x.e==="❄️"),p).inc, multi=state(ITEMS.findIndex(x=>x.k.includes("multi")),p).inc;
+  const ac=(x,y)=>`<g class="ac-dot"><rect x="${x}" y="${y}" width="46" height="12" rx="4" fill="#0ea5e9"/><text x="${x+23}" y="${y+9}" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">A/C</text></g>`;
+  document.getElementById("floor").innerHTML=`
+  <svg viewBox="0 0 700 540" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="hatch" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#eafaf0"/><line x1="0" y1="0" x2="0" y2="10" stroke="#bfe6cc" stroke-width="3"/></pattern></defs>
+    ${R("sala",`<polygon points="162,145 455,145 455,365 230,365 230,195 162,195"/>`,342,255)}
+    ${R("alcoba2",`<rect x="455" y="175" width="235" height="190"/>`,572,262)}
+    ${R("cocina",`<rect x="230" y="10" width="225" height="135"/>`,342,70)}
+    ${R("ropas",`<rect x="455" y="10" width="80" height="165"/>`,495,90)}
+    ${R("banos",`<rect x="535" y="65" width="155" height="110"/><rect x="8" y="100" width="154" height="95"/>`,612,115)}
+    <text x="85" y="140" text-anchor="middle" font-size="11" fill="#0b3d44" font-weight="700" pointer-events="none">🛁 Baño ppal</text>
+    ${R("alcoba",`<rect x="8" y="195" width="222" height="250"/>`,119,310)}
+    ${R("balcon",`<rect x="235" y="365" width="345" height="160"/>`,407,440,"balc")}
+    ${R("tecnico",`<rect x="132" y="450" width="103" height="75"/>`,183,478,"balc")}
+    ${R("general",`<rect x="560" y="10" width="130" height="45" rx="10" style="fill:#fff7e6;stroke:#e0b872;stroke-dasharray:5 4"/>`,625,30)}
+    ${acA||multi?ac(95,205):""}${acB||multi?ac(630,185):""}${acS?ac(300,155):""}
+    ${(acA||acB||acS||multi)?`<rect x="150" y="500" width="70" height="18" rx="4" fill="#94a3b8"/><text x="185" y="513" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">Condensadora</text>`:""}
+    <text x="342" y="290" text-anchor="middle" font-size="10" fill="#557">≈3,0 × 2,8 m</text><text x="572" y="297" text-anchor="middle" font-size="10" fill="#557">2,96 × 2,44 m</text>
+  </svg>
+  <div class="legend"><span>🟦 A/C = aire acondicionado de este plan</span><span>▨ Balcón (área común de uso exclusivo)</span><span>El plano está hecho a escala aproximada</span></div>`;
+  document.querySelectorAll("#floor .room").forEach(g=>g.onclick=()=>{
+    S.room=S.room===g.dataset.r?"all":g.dataset.r;save();renderChips();renderFloor();renderList();
+    document.getElementById("list").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const p=S.plan,pl=PLANS[p],{byRoom,tot,bought,count}=totals(p);
+  document.getElementById("sumPlan").textContent=pl.emoji+" "+pl.name;
+  document.getElementById("sumPlan").style.color=pl.color;
+  const pct=Math.min(100,tot/pl.target*100);
+  const bb=document.getElementById("budBar");bb.style.width=pct+"%";bb.style.background=tot<=pl.target?pl.color:"#e11d48";
+  document.getElementById("budTxt").textContent=`${fmt(tot)} de ${fmt(pl.target)}`;
+  document.getElementById("budMeta").textContent=tot<=pl.target?`Te quedan ${fmt(pl.target-tot)}`:`Te pasas por ${fmt(tot-pl.target)}`;
+  let acc=0;const segs=Object.keys(ROOMS).filter(k=>byRoom[k]).map(k=>{const a=acc/tot*360;acc+=byRoom[k];return `${ROOMS[k].c} ${a}deg ${acc/tot*360}deg`});
+  document.getElementById("donut").style.background=`conic-gradient(${segs.join(",")||"#eee 0 360deg"})`;
+  document.getElementById("donutTotal").textContent=fmtM(tot);
+  document.getElementById("legend").innerHTML=Object.keys(ROOMS).filter(k=>byRoom[k]).sort((a,b)=>byRoom[b]-byRoom[a]).map(k=>
+    `<div data-r="${k}"><i style="background:${ROOMS[k].c}"></i><span>${ROOMS[k].ico} ${ROOMS[k].n}</span><b>${fmt(byRoom[k])}</b></div>`).join("");
+  document.querySelectorAll("#legend div").forEach(d=>d.onclick=()=>{S.room=d.dataset.r;save();renderChips();renderFloor();renderList();document.getElementById("list").scrollIntoView({behavior:"smooth"})});
+  document.getElementById("kItems").textContent=count;
+  document.getElementById("kBought").textContent=fmt(bought);
+  document.getElementById("kLeft").textContent=fmt(tot-bought);
+  document.getElementById("buyBar").style.width=(tot?bought/tot*100:0)+"%";
+  document.getElementById("buyTxt").textContent=`Llevas comprado el ${tot?Math.round(bought/tot*100):0}%`;
+  document.getElementById("miniTotal").textContent=pl.emoji+" "+fmt(tot);
+}
+
+function renderList(){
+  const p=S.plan,q=S.q.toLowerCase().trim();
+  const rooms=S.room==="all"?Object.keys(ROOMS):[S.room];
+  let html="";
+  rooms.forEach(r=>{
+    const idx=ITEMS.map((x,i)=>i).filter(i=>{const x=it(i);if(x.r!==r)return false;
+      if(Array.isArray(x.n)&&x.n[p].startsWith("(")&&!state(i,p).inc)return false;
+      if(S.irr&&!x.t.includes("irr"))return false;
+      if(q&&!nameOf(x,p).toLowerCase().includes(q)&&!(x.tip||"").toLowerCase().includes(q))return false;return true;});
+    if(!idx.length)return;
+    idx.sort((a,b)=>state(b,p).inc-state(a,p).inc);
+    const rt=idx.reduce((s,i)=>s+state(i,p).sub,0);
+    html+=`<div class="room-block"><div class="room-head"><div class="ico" style="background:${ROOMS[r].bg}">${ROOMS[r].ico}</div>
+      <div><h3>${ROOMS[r].n}</h3><small>${ROOMS[r].m}</small></div><div class="rt">${fmt(rt)}</div></div><div class="items">`;
+    idx.forEach(i=>{const x=it(i),s=state(i,p),b=S.bought[p+"_"+i];
+      const extra=x.p[p]===0;
+      const badges=[x.t.includes("irr")?'<span class="b irr">🛡️ Irrompible</span>':"",x.t.includes("cli")?'<span class="b cli">❄️ Clima</span>':"",
+        x.t.includes("fre")?'<span class="b fre">🌬️ Fresco</span>':"",x.t.includes("ess")&&!extra?'<span class="b ess">⭐ Esencial</span>':"",extra?'<span class="b ext">➕ Extra opcional</span>':""].join("");
+      const links=x.k?storeFor[x.r].map(sk=>`<a class="btn" target="_blank" rel="noopener" href="${STORES[sk].u(x.k)}">🛒 ${STORES[sk].n}</a>`).join(""):"";
+      html+=`<div class="item ${s.inc?"":"off"} ${b&&s.inc?"bought":""}">
+        <div class="top"><div class="em">${x.e}</div><div><div class="nm">${nameOf(x,p)}</div>
+        ${qOf(x,p)>1?`<div class="gen">Cantidad: ${qOf(x,p)}</div>`:""}</div></div>
+        <div class="badges">${badges}</div>
+        ${x.tip?`<div class="tip">💡 ${x.tip}</div>`:""}
+        <div class="price-row"><input type="number" step="1000" min="0" value="${s.price}" data-i="${i}" title="Precio unitario editable">
+          <span class="q">× ${qOf(x,p)}</span><span class="sub">${fmt(s.price*qOf(x,p))}</span></div>
+        <div class="acts">
+          <button class="btn ${s.inc?"inc":""}" data-tog="${i}">${s.inc?"✓ Incluido":"+ Agregar"}</button>
+          ${s.inc?`<button class="btn buy ${b?"on":""}" data-buy="${i}">${b?"✅ Comprado":"☐ Comprado"}</button>`:""}
+          ${links}
+        </div></div>`;});
+    html+=`</div></div>`;
+  });
+  document.getElementById("list").innerHTML=`<div class="sec-h"><div><h2>Lista de compras · <span style="color:${PLANS[p].color}">${PLANS[p].name}</span></h2>
+    <p>Los precios son editables. Toca "+ Agregar" para sumar extras al plan y marca lo que ya compraste.</p></div></div>`+(html||'<p>No hay ítems con ese filtro.</p>');
+  document.querySelectorAll("[data-tog]").forEach(b=>b.onclick=()=>{const i=+b.dataset.tog;const o=S.ov[p][i]=S.ov[p][i]||{};o.inc=!state(i,p).inc;save();renderAll()});
+  document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const k=p+"_"+b.dataset.buy;S.bought[k]=!S.bought[k];save();renderAll()});
+  document.querySelectorAll(".price-row input").forEach(inp=>inp.onchange=()=>{const i=+inp.dataset.i;const o=S.ov[p][i]=S.ov[p][i]||{};o.price=Math.max(0,+inp.value||0);save();renderAll()});
+}
+
+function renderAll(){renderPlans();renderChips();renderFloor();renderSummary();renderList()}
+
+function exportRows(){
+  const p=S.plan;return ITEMS.map((x,i)=>({x,i,s:state(i,p)})).filter(o=>o.s.inc);
+}
+document.getElementById("btnCsv").onclick=()=>{
+  const p=S.plan;const rows=[["Espacio","Ítem","Cantidad","Precio unitario","Subtotal","Comprado"]];
+  exportRows().forEach(({x,i,s})=>rows.push([ROOMS[x.r].n,nameOf(x,p),qOf(x,p),s.price,s.sub,S.bought[p+"_"+i]?"Sí":"No"]));
+  rows.push(["","TOTAL","","",totals(p).tot,""]);
+  const csv="\ufeff"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`Apto403B_${PLANS[p].name.replace(/ /g,"_")}.csv`;a.click();
+  toast("Archivo descargado ✅");
+};
+document.getElementById("btnWa").onclick=()=>{
+  const p=S.plan;let t=`*Apto 403B Blue Girardot · ${PLANS[p].name}*\n`;let last="";
+  exportRows().forEach(({x,i,s})=>{if(x.r!==last){t+=`\n${ROOMS[x.r].ico} *${ROOMS[x.r].n}*\n`;last=x.r}
+    t+=`${S.bought[p+"_"+i]?"✅":"▫️"} ${nameOf(x,p)}${qOf(x,p)>1?" ×"+qOf(x,p):""}: ${fmt(s.sub)}\n`});
+  t+=`\n*TOTAL: ${fmt(totals(p).tot)}*`;
+  window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+};
+document.getElementById("btnPrint").onclick=()=>window.print();
+document.getElementById("btnReset").onclick=()=>{if(confirm("¿Restablecer precios, extras y compras de este plan?")){S.ov[S.plan]={};
+  Object.keys(S.bought).forEach(k=>{if(k.startsWith(S.plan+"_"))delete S.bought[k]});save();renderAll();toast("Plan restablecido")}};
+const qEl=document.getElementById("q");qEl.value=S.q;qEl.oninput=()=>{S.q=qEl.value;save();renderList()};
+const irrEl=document.getElementById("onlyIrr");irrEl.checked=S.irr;irrEl.onchange=()=>{S.irr=irrEl.checked;save();renderList()};
+let tt;function toast(m){const e=document.getElementById("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),1800)}
+
+renderAll();
+</script>
+</body>
+</html>
